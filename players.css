@@ -1,6 +1,6 @@
 #settings, #skipIntro, #focusMovie, #bannerMovie {pointer-events:auto}
 #settings [hidden], #skipIntro[hidden], #focusMovie[hidden] {display:none}
-.bili-header__banner.playing {--expanded-height:576px;--player-height:min(444px,30.375vw);--video-top:calc((var(--expanded-height) - var(--player-height) - 48px)/2 + 42px);height:var(--expanded-height)!important;min-height:var(--expanded-height)!important;max-height:var(--expanded-height)!important;position:relative;padding:0!important;background:#190005}
+.bili-header__banner.playing {--expanded-height:576px;--player-height:444px;--video-top:calc((var(--expanded-height) - var(--player-height) - 48px)/2 + 42px);height:var(--expanded-height)!important;min-height:var(--expanded-height)!important;max-height:var(--expanded-height)!important;position:relative;padding:0!important;background:#190005}
 .bili-header__banner.playing > :not(.banner-stage,.snowfall,.close-banner) {visibility:hidden}
 .banner-stage {position:absolute;inset:var(--video-top) 0 auto;margin:0 auto;width:auto;height:var(--player-height);border-radius:16px;aspect-ratio:16/9;overflow:visible;pointer-events:auto;z-index:1}
 .bili-header__banner:not(.playing) .banner-stage {display:none}
@@ -83,16 +83,24 @@ html.locked {overflow:hidden}
   top:0;bottom:auto;height:var(--compact-height);
 }
 
-.bili-header__banner.playing::before {
+.bili-header__banner.playing:not(.channel-open)::before,
+.bili-header__banner.playing:not(.channel-open) > .left-curtain {
+  visibility:visible;
   content:"";position:absolute;pointer-events:none;
-  width:min(100%, 1800px);height:var(--expanded-height);top:0;left:50%;transform:translateX(-50%);
-  background:linear-gradient(#19000699,transparent 76px),url("assets/festival-pair.png") calc(50% + clamp(1vw, 28vw - 394px, 5%)) center / 110% auto no-repeat;
-  --edge:clamp(0px, calc(50vw - 900px), 65px);
-  --gap:max(0px, calc(var(--expanded-height) / 2 - 18.33vw));
-  mask-image:linear-gradient(to right, transparent,black var(--edge), black calc(100% - var(--edge)),transparent),
-    linear-gradient(transparent var(--gap),black calc(var(--gap) * 1.6),black calc(100% - var(--gap) * 1.6),transparent calc(100% - var(--gap)));
-  mask-composite:intersect;
+  width:864px;height:var(--expanded-height);top:0;left:50%;
+  background:linear-gradient(#19000699,transparent 76px),url("assets/festival-pair.png") right center / 1728px auto no-repeat;
+  mask-image:linear-gradient(to right,black 93%,transparent);
 }
+.left-curtain {display:none}
+.bili-header__banner.playing:not(.channel-open) > .left-curtain {
+  display:block;transform:translateX(-100%) scaleX(-1);
+}
+.banner-stage > .festival-friends {
+  position:absolute;right:calc(100% + 14px);bottom:19px;
+  height:336px;width:auto;max-width:none;pointer-events:none;
+  filter:drop-shadow(0 5px 5px #21000699);
+}
+.channel-open .festival-friends {display:none}
 #bannerMovie.in-focus {
   position:absolute;z-index:9;border-radius:8px;object-fit:contain;background:#101332;
 }
@@ -131,8 +139,8 @@ html.locked {overflow:hidden}
 
 .banner-stage > .spring-greeting {
   top:50%;
-  left:calc(100% + min(9.8vw, 170px));
-  font-size:min(4.6vw,78px);
+  left:calc(100% + 143px);
+  font-size:66px;
   text-align:center;
   line-height:1.05;
   pointer-events:none;

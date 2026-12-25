@@ -25,6 +25,9 @@ closeBanner.onclick = () => {
   resumeAfterFold = true
   bannerSwitch.click()
 }
+const leftCurtain = document.createElement('div')
+leftCurtain.className = 'left-curtain'
+banner.prepend(leftCurtain)
 banner.append(stage, closeBanner)
 banner.insertAdjacentHTML("beforeend", `
   <div class="spring-static">
@@ -34,7 +37,11 @@ banner.insertAdjacentHTML("beforeend", `
 `)
 const stageTitle = banner.querySelector('.spring-greeting').cloneNode(false)
 stageTitle.append('B站', document.createElement('br'), '春节频道')
-stage.append(stageTitle)
+const friends = new Image()
+friends.className = 'festival-friends'
+friends.src = 'assets/festival-friends.png'
+friends.alt = ''
+stage.append(friends, stageTitle)
 let intro = false, shrinking = false
 
 let transferred = false, previousFocus = false
