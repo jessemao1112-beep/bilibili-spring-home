@@ -1,0 +1,231 @@
+#settings, #skipIntro, #focusMovie, #bannerMovie {pointer-events:auto}
+#settings [hidden], #skipIntro[hidden], #focusMovie[hidden] {display:none}
+.bili-header__banner.playing {--expanded-height:576px;--video-top:calc(var(--expanded-height) - 412px);height:var(--expanded-height)!important;min-height:var(--expanded-height)!important;max-height:var(--expanded-height)!important;position:relative;padding:0!important;background:#190005}
+.bili-header__banner.playing > :not(.banner-stage,.snowfall,.close-banner) {visibility:hidden}
+.banner-stage {position:absolute;inset:var(--video-top) 0 48px;margin:auto;width:auto;height:364px;border-radius:16px;aspect-ratio:16/9;overflow:visible;pointer-events:auto;z-index:1}
+.bili-header__banner:not(.playing) .banner-stage {display:none}
+#bannerMovie {display:block;width:100%;height:100%;object-fit:contain}
+.festival-info {
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:18px;background:rgba(0,0,0,.58);color:white;
+  font-size:20px;font-weight:500;opacity:0;pointer-events:none;
+}
+.banner-stage:is(:hover,:has(button:focus-visible)) .festival-info {opacity:1;pointer-events:auto}
+.festival-info button {
+  box-sizing:border-box;width:200px;height:50px;border-radius:12px;
+  border:1px solid #FB6699;background:transparent;color:#FB6699;
+  font-size:18px;font-weight:500;cursor:pointer;
+}
+#focusMovie {position:absolute;object-fit:cover;border-radius:8px;z-index:9;background:#101332}
+.watchlater-pip-button {display:none!important}
+.feed-roll-btn {display:flex;flex-direction:column;align-items:center;gap:10px}
+#settings {position:relative;color:#18191c;font-size:14px}
+#settings button, #skipIntro {cursor:pointer;border:0;font:inherit}
+#settings #gear {background:white;border:1px solid #e3e5e7;border-radius:8px;width:40px;height:60px;font-size:12px;display:grid;justify-items:center;align-content:center;gap:4px}
+#settings #gear:is(:hover,[aria-expanded=true]) {color:#00aeec;border-color:#00aeec}
+#settings section {position:absolute;right:50px;top:0;background:white;padding:18px;width:236px;box-sizing:border-box;border:1px solid #eee;border-radius:12px;box-shadow:0 5px 25px #12182c26}
+#settings strong {font-size:16px;display:block;margin-bottom:10px}
+#settings label {display:flex;align-items:center;justify-content:space-between;height:40px;cursor:pointer}
+#settings input {appearance:none;width:36px;height:21px;border-radius:15px;background:#c9ccd0;cursor:pointer}
+#settings input:checked,#launch {background:#00aeec}
+#settings input:before {content:'';display:block;width:17px;height:17px;border-radius:50%;margin:2px;background:white}
+#settings input:checked:before {transform:translateX(15px)}
+#launch {width:100%;padding:10px;color:white;border-radius:7px;margin-top:12px}
+#focusMovie.intro {position:fixed;z-index:2147483645;border-radius:0}
+#skipIntro {position:fixed;top:24px;right:24px;border-radius:24px;background:#0007;padding:9px 20px;color:white;z-index:2147483646}
+html.locked {overflow:hidden}
+
+.snowfall {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bili-header__banner:not(.playing) > .snowfall {display:none}
+.video-viewport {
+  position:absolute;inset:0;overflow:hidden;isolation:isolate;
+  border-radius:inherit;clip-path:inset(0 round 16px);
+}
+.banner-stage .festival-info {border-radius:inherit}
+.banner-stage::after {
+  content:"";position:absolute;pointer-events:none;
+  top:-15px;left:0;width:100%;height:30px;
+  background:url("assets/snow-cap.svg") center / 100% 100% no-repeat;
+  filter:drop-shadow(0 2px 2px #12285d40);
+}
+
+.close-banner {display:none}
+.bili-header__banner.playing .close-banner {
+  display:flex;align-items:center;justify-content:center;gap:4px;height:48px;position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  z-index:2;pointer-events:auto;cursor:pointer;padding:0 12px;
+  border:0;background:transparent;color:white;font:14px/20px sans-serif;
+  text-shadow:0 1px 3px #210d3b,0 0 5px #210d3b;
+}
+.close-banner:is(:hover,:focus-visible) {text-decoration:underline}
+
+.bili-header__banner.playing.collapsing {
+  height:var(--fold-height)!important;
+  min-height:0!important;
+  overflow:hidden;
+  overflow-anchor:none;
+}
+/* Clip the two full-size scenes without reflowing their contents. */
+.bili-header__banner.playing.collapsing {
+
+}
+.collapsing > :is(.banner-stage,.snowfall,.close-banner) {
+  opacity:calc(1 - var(--fade-out));
+  pointer-events:none!important;
+}
+.collapsing > .banner-stage {inset:var(--video-top) 0 auto;margin:0 auto}
+.collapsing > :is(.market-walk,.snowfall) {height:var(--expanded-height);bottom:auto}
+.bili-header__banner.playing.collapsing .close-banner {top:calc(var(--expanded-height) - 48px);bottom:auto}
+.bili-header__banner.playing.collapsing > :is(.spring-static,.header-banner__inner,.taper-line) {
+  visibility:visible;
+  opacity:var(--reveal);
+}
+.bili-header__banner.collapsing > :is(.spring-static,.header-banner__inner) {
+  top:0;bottom:auto;height:var(--compact-height);
+}
+
+.bili-header__banner.playing::before {
+  content:"";position:absolute;pointer-events:none;
+  width:min(100%, 1800px);height:var(--expanded-height);top:0;left:50%;transform:translateX(-50%);
+  background:linear-gradient(#19000699,transparent 76px),url("assets/festival-stage.png") center / 100% auto no-repeat;
+  --edge:clamp(0px, calc(50vw - 900px), 65px);
+  --gap:max(0px, calc(var(--expanded-height) / 2 - 16.66667vw));
+  mask-image:linear-gradient(to right, transparent,black var(--edge), black calc(100% - var(--edge)),transparent),
+    linear-gradient(transparent var(--gap),black calc(var(--gap) * 1.6),black calc(100% - var(--gap) * 1.6),transparent calc(100% - var(--gap)));
+  mask-composite:intersect;
+}
+#bannerMovie.in-focus {
+  position:absolute;z-index:9;border-radius:8px;object-fit:contain;background:#101332;
+}
+#bannerMovie[hidden] {display:none}
+
+.bili-header__banner > :is(.banner-img,.banner-link),
+.bili-header__banner .head-title {display:none!important}
+.spring-static {
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;
+  background:linear-gradient(180deg,#180003,#370007 85%,#300005);
+}
+.spring-static::before {
+  content:"";position:absolute;bottom:-9%;left:50%;transform:translateX(-50%);
+  height:200%;aspect-ratio:3;
+  background:url("assets/festival-open.png") center bottom / contain no-repeat;
+  mask-image:linear-gradient(to right,transparent,#000 14% 86%,transparent);
+}
+.bili-header__banner .header-banner__inner {z-index:2}
+
+@font-face {
+  font-family:"Festival Channel";
+  src:url("assets/channel-font.ttf") format("truetype");
+  font-weight:900;
+  font-display:swap;
+}
+.spring-greeting {
+  position:absolute;left:50%;top:calc(50% + 32px);
+  transform:translate(-50%,-50%) skewX(-11deg) scaleX(.85);
+  white-space:nowrap;padding:0 .12em .08em;
+  font:900 clamp(46px,3.65vw,62px)/1.16 "Festival Channel", sans-serif;
+  letter-spacing:-.035em;
+  background:linear-gradient(167deg,#fffaf4 28%,#f9dfa4 54%,#fffaf5 77%);
+  background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 2px #530607) drop-shadow(0 0 5px #320408);
+}
+
+.banner-stage > .spring-greeting {
+  top:-58px;
+  pointer-events:none;
+}
+.channel-open .banner-stage > .spring-greeting {display:none}
+
+.banner-stage > .spring-greeting::before,
+.banner-stage > .spring-greeting::after {
+  content:"";
+  position:absolute;
+  top:48%;
+  width:1.88em;
+  height:1.16em;
+  transform:translateY(-50%) scaleX(1.1765) skewX(11deg);
+  background:center / contain no-repeat;
+}
+.banner-stage > .spring-greeting::before {
+  right:calc(100% + .12em);
+  background-image:url("assets/title-left.svg");
+}
+.banner-stage > .spring-greeting::after {
+  left:calc(100% + .12em);
+  background-image:url("assets/title-right.svg");
+}
+
+#focusMovie:not(.intro), #bannerMovie.in-focus {
+  object-fit:contain;
+  object-position:center top;
+}
+.focus-caption {
+  position:absolute;z-index:10;
+  overflow:hidden;border-radius:8px;
+  pointer-events:none;border:none;padding:0;background:none;
+  text-align:left;color:white;
+}
+.focus-caption[hidden] {display:none}
+.focus-caption canvas {
+  position:absolute;left:-10%;bottom:-48px;width:120%;
+  height:calc(var(--blur-height) + 158px);
+  filter:blur(16px) saturate(1.2);
+  mask-image:linear-gradient(to bottom,transparent 48px,#000 110px);
+}
+.focus-caption span {
+  position:absolute;inset:auto 0 0;
+  padding:48px 18px 22px;
+  font-size:18px;font-weight:500;line-height:26px;
+  text-shadow:0 1px 4px #000a;
+}
+.focus-caption span::after {content:"";display:inline-block;width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 0 2px 7px}
+
+.cap-snow {
+  position:absolute;top:0;width:0;height:0;
+  pointer-events:none;z-index:2;
+  filter:drop-shadow(0 2px 2px #19376538);
+}
+.cap-snow.left {left:1.2%}
+.cap-snow.right {right:1.2%}
+.cap-snow i {
+  position:absolute;display:block;left:0;top:2px;
+  width:var(--size);height:var(--size);
+  border-radius:50%;background:radial-gradient(ellipse at 40% 25%,white 18%,#effaff 52%,#badcff);
+}
+.cap-snow .clump {
+  width:19px;height:12px;border-radius:45% 55% 62% 38%;
+  box-shadow:-5px -2px 0 -2px #f6fcff,5px -4px 0 -2px #fff;
+}
+
+#festival-wand {
+  display:none;position:fixed;inset:0 auto auto 0;z-index:2147483647;
+  width:0;height:0;pointer-events:none;will-change:transform;
+}
+.wand-active #festival-wand {display:block}
+#festival-wand img {position:absolute;left:-12px;top:-13px;width:52px;height:56px;max-width:none;filter:drop-shadow(0 1px 2px #4a0e1a88)}
+#festival-wand canvas {position:absolute;left:-120px;top:-120px;width:240px;height:240px}
+html.wand-active, html.wand-active body, html.wand-active body * {cursor:none!important}
+
+.banner-stage.has-snow-surface::after,
+.channel-page .program-snow.has-snow-surface::before {display:none}
+.snow-surface {
+  position:absolute;left:0;top:0;transform:translateY(-50%);
+  width:100%;pointer-events:none;z-index:2;
+  filter:drop-shadow(0 2px 2px #12285d40);
+}
+
+body:has(.bili-header__banner.collapsing) #bannerMovie.in-focus {
+  z-index:1000;
+  pointer-events:none;
+}
+body:has(.bili-header__banner.collapsing) .focus-caption {
+  z-index:1001;
+  pointer-events:none;
+}
+
+.close-focus:not([hidden]) {
+  position:absolute;z-index:11;pointer-events:auto;display:grid;place-items:center;
+  width:28px;height:28px;padding:0;border:0;border-radius:50%;
+  color:white;background:rgba(0,0,0,.52);cursor:pointer;
+  transition:background-color .15s;
+}
+.close-focus:hover {background:rgba(0,0,0,.78)}
