@@ -32,7 +32,9 @@ banner.insertAdjacentHTML("beforeend", `
 
   </div>
 `)
-stage.append(banner.querySelector('.spring-greeting').cloneNode(true))
+const stageTitle = banner.querySelector('.spring-greeting').cloneNode(false)
+stageTitle.append('B站', document.createElement('br'), '春节频道')
+stage.append(stageTitle)
 let intro = false, shrinking = false
 
 let transferred = false, previousFocus = false

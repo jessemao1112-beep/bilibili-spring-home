@@ -1,8 +1,8 @@
 #settings, #skipIntro, #focusMovie, #bannerMovie {pointer-events:auto}
 #settings [hidden], #skipIntro[hidden], #focusMovie[hidden] {display:none}
-.bili-header__banner.playing {--expanded-height:576px;--video-top:calc(var(--expanded-height) - 412px);height:var(--expanded-height)!important;min-height:var(--expanded-height)!important;max-height:var(--expanded-height)!important;position:relative;padding:0!important;background:#190005}
+.bili-header__banner.playing {--expanded-height:576px;--player-height:min(444px,30.375vw);--video-top:calc((var(--expanded-height) - var(--player-height) - 48px)/2 + 42px);height:var(--expanded-height)!important;min-height:var(--expanded-height)!important;max-height:var(--expanded-height)!important;position:relative;padding:0!important;background:#190005}
 .bili-header__banner.playing > :not(.banner-stage,.snowfall,.close-banner) {visibility:hidden}
-.banner-stage {position:absolute;inset:var(--video-top) 0 48px;margin:auto;width:auto;height:364px;border-radius:16px;aspect-ratio:16/9;overflow:visible;pointer-events:auto;z-index:1}
+.banner-stage {position:absolute;inset:var(--video-top) 0 auto;margin:0 auto;width:auto;height:var(--player-height);border-radius:16px;aspect-ratio:16/9;overflow:visible;pointer-events:auto;z-index:1}
 .bili-header__banner:not(.playing) .banner-stage {display:none}
 #bannerMovie {display:block;width:100%;height:100%;object-fit:contain}
 .festival-info {
@@ -86,9 +86,9 @@ html.locked {overflow:hidden}
 .bili-header__banner.playing::before {
   content:"";position:absolute;pointer-events:none;
   width:min(100%, 1800px);height:var(--expanded-height);top:0;left:50%;transform:translateX(-50%);
-  background:linear-gradient(#19000699,transparent 76px),url("assets/festival-stage.png") center / 100% auto no-repeat;
+  background:linear-gradient(#19000699,transparent 76px),url("assets/festival-pair.png") center / 110% auto no-repeat;
   --edge:clamp(0px, calc(50vw - 900px), 65px);
-  --gap:max(0px, calc(var(--expanded-height) / 2 - 16.66667vw));
+  --gap:max(0px, calc(var(--expanded-height) / 2 - 18.33vw));
   mask-image:linear-gradient(to right, transparent,black var(--edge), black calc(100% - var(--edge)),transparent),
     linear-gradient(transparent var(--gap),black calc(var(--gap) * 1.6),black calc(100% - var(--gap) * 1.6),transparent calc(100% - var(--gap)));
   mask-composite:intersect;
@@ -130,7 +130,11 @@ html.locked {overflow:hidden}
 }
 
 .banner-stage > .spring-greeting {
-  top:-58px;
+  top:50%;
+  left:calc(50% + min(38vw, 684px));
+  font-size:min(4.6vw,78px);
+  text-align:center;
+  line-height:1.05;
   pointer-events:none;
 }
 .channel-open .banner-stage > .spring-greeting {display:none}
@@ -139,18 +143,18 @@ html.locked {overflow:hidden}
 .banner-stage > .spring-greeting::after {
   content:"";
   position:absolute;
-  top:48%;
-  width:1.88em;
+  top:22%;
+  width:1.35em;
   height:1.16em;
   transform:translateY(-50%) scaleX(1.1765) skewX(11deg);
   background:center / contain no-repeat;
 }
 .banner-stage > .spring-greeting::before {
-  right:calc(100% + .12em);
+  right:70%;
   background-image:url("assets/title-left.svg");
 }
 .banner-stage > .spring-greeting::after {
-  left:calc(100% + .12em);
+  left:70%;
   background-image:url("assets/title-right.svg");
 }
 
