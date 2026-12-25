@@ -86,7 +86,7 @@ html.locked {overflow:hidden}
 .bili-header__banner.playing::before {
   content:"";position:absolute;pointer-events:none;
   width:min(100%, 1800px);height:var(--expanded-height);top:0;left:50%;transform:translateX(-50%);
-  background:linear-gradient(#19000699,transparent 76px),url("assets/festival-pair.png") center / 110% auto no-repeat;
+  background:linear-gradient(#19000699,transparent 76px),url("assets/festival-pair.png") calc(50% + clamp(1vw, 28vw - 394px, 5%)) center / 110% auto no-repeat;
   --edge:clamp(0px, calc(50vw - 900px), 65px);
   --gap:max(0px, calc(var(--expanded-height) / 2 - 18.33vw));
   mask-image:linear-gradient(to right, transparent,black var(--edge), black calc(100% - var(--edge)),transparent),
@@ -131,7 +131,7 @@ html.locked {overflow:hidden}
 
 .banner-stage > .spring-greeting {
   top:50%;
-  left:calc(50% + min(38vw, 684px));
+  left:calc(100% + min(9.8vw, 170px));
   font-size:min(4.6vw,78px);
   text-align:center;
   line-height:1.05;
